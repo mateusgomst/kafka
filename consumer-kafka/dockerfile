@@ -1,0 +1,27 @@
+# Etapa 1: Build da aplicação (com Maven)
+FROM maven:3.9.6-eclipse-temurin-21-alpine AS build
+WORKDIR /app
+
+# Copia arquivos de configuração e baixa dependências
+COPY pom.xml .
+RUN mvn dependency:go-offline
+
+# Copia o código e faz o build
+COPY src ./src
+RUN mvn clean package -DskipTests
+
+# Etapa 2: Runtime (imagem leve)
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+
+# Copia o jar gerado
+COPY --from=build /app/target/*.jar app.jar
+
+# Define variáveis padrão (melhora startup)
+ENV JAVA_OPTS="-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0"
+
+# Expõe a porta
+EXPOSE 8082
+
+# Inicia a aplicação
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
