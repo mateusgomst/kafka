@@ -1,10 +1,11 @@
 package com.goms.producer_kafka.service;
 
-import com.goms.producer_kafka.dto.OrderDTO;
+import java.util.Random;
+
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 
-import java.util.Random;
+import com.goms.producer_kafka.dto.OrderDTO;
 
 @Service
 public class OrderService {
@@ -21,6 +22,6 @@ public class OrderService {
         int partition = random.nextInt(2);
         System.out.println("Sending order to partition " + partition);
         System.out.println("Sending Order:" + order.getProduct());
-        kafkaTemplateOrder.send("order-processed", partition, null, order);
+        kafkaTemplateOrder.send("order-processed", 1, null, order);
     }
 }
