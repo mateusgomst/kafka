@@ -19,8 +19,8 @@ public class OrderService {
 
     @SuppressWarnings("null")
     public void sendMessageOrder(OrderDTO order) {
-        int partition = random.nextInt(2);
-        System.out.println("Sending order to partition " + partition);
+        // int partition = random.nextInt(2);
+        // System.out.println("Sending order to partition " + partition);
         System.out.println("Sending Order:" + order.getProduct());
         kafkaTemplateOrder.send("order-processed", 1, null, order);
     }
